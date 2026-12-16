@@ -90,14 +90,27 @@ function draw() {
   ctx.textAlign="center";
   ctx.fillText("BELL",player.x,player.y+5);
 
-  // Attack
-  if(attacking) {
-    ctx.strokeStyle="white";
-    ctx.lineWidth=6;
+  // SWORD ATTACK
+if(attacking) {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.rotate(-0.7);
+
+    ctx.fillStyle = "silver";
+    ctx.fillRect(25, -5, 65, 10);
+
+    ctx.fillStyle = "white";
     ctx.beginPath();
-    ctx.arc(player.x,player.y,45,-1.2,1.2);
-    ctx.stroke();
-  }
+    ctx.moveTo(90, -5);
+    ctx.lineTo(105, 0);
+    ctx.lineTo(90, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "gold";
+    ctx.fillRect(10, -7, 18, 14);
+
+    ctx.restore();
+}
 
   // Enemies
   for(let i=enemies.length-1;i>=0;i--) {
