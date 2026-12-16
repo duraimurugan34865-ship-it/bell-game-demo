@@ -94,7 +94,7 @@ function draw() {
 if(attacking) {
     ctx.save();
     ctx.translate(player.x, player.y);
-    ctx.rotate(-0.7);
+    ctx.rotate(-0.7 + Math.sin(Date.now() / 80) * 0.9);
 
     ctx.fillStyle = "silver";
     ctx.fillRect(25, -5, 65, 10);
