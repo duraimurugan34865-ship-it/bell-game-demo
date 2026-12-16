@@ -126,9 +126,25 @@ if(attacking) {
     ctx.font="12px Arial";
     ctx.fillText("ENEMY",e.x,e.y+4);
 
-    let hit = attacking &&
-      Math.abs(e.x-player.x)<65 &&
-      Math.abs(e.y-player.y)<65;
+    let collision =
+  Math.abs(e.x-player.x)<35 &&
+  Math.abs(e.y-player.y)<35;
+
+if(collision){
+  health = Math.max(0, health-20);
+
+  document.getElementById("health").innerText =
+    "❤️ Health: "+health;
+
+  enemies.splice(i,1);
+
+  if(health<=0){
+    gameOver=true;
+    alert("BELL DEFEATED!");
+  }
+
+  continue;
+    }
 
     if(hit) {
       enemies.splice(i,1);
