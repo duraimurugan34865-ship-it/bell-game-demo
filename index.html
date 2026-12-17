@@ -160,21 +160,35 @@ if(collision){
   requestAnimationFrame(draw);
 }
 
-document.getElementById("left").ontouchstart=()=>moving=-4;
-document.getElementById("right").ontouchstart=()=>moving=4;
-document.getElementById("left").ontouchend=()=>moving=0;
-document.getElementById("right").ontouchend=()=>moving=0;
+const leftBtn = document.getElementById("left");
+const rightBtn = document.getElementById("right");
 
-document.getElementById("left").onmousedown=()=>moving=-4;
-document.getElementById("right").onmousedown=()=>moving=4;
-document.getElementById("left").onmouseup=()=>moving=0;
-document.getElementById("right").onmouseup=()=>moving=0;
+[leftBtn, rightBtn].forEach(btn => {
+  btn.style.touchAction = "none";
+});
 
-const btn=document.getElementById("attack");
-btn.onpointerdown=()=>attacking=true;
-btn.onpointerup=()=>attacking=false;
-btn.onpointerleave=()=>attacking=false;
+leftBtn.onpointerdown = e => {
+  e.preventDefault();
+  moving = -4;
+};
 
+rightBtn.onpointerdown = e => {
+  e.preventDefault();
+  moving = 4;
+};
+
+ leftBtn.onpointerup = () => moving = 0;
+rightBtn.onpointerup = () => moving = 0;
+
+leftBtn.onpointercancel = () => moving = 0;
+rightBtn.onpointercancel = () => moving = 0;
+
+const btn = document.getElementById("attack");
+
+btn.onpointerdown = () => attacking = true;
+btn.onpointerup = () => attacking = false;
+btn.onpointerleave = () => attacking = false;
+btn.onpointercancel = () => attacking = false;
 draw();
 </script>
 </body>
